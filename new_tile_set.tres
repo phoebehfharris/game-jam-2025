@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://cnm2yxvpxsltw" path="res://Assets/Sprites/city-tile0.png" id="2_ujgj0"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_x7jcc"]
+resource_name = "Raised Flowerbed"
 texture = ExtResource("1_02c43")
 texture_region_size = Vector2i(32, 40)
 0:0/0 = 0
@@ -17,23 +18,31 @@ outlines = Array[PackedVector2Array]([PackedVector2Array(-16, -16, 16, -16, 16, 
 agent_radius = 0.0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_02c43"]
+resource_name = "Floor"
 texture = ExtResource("2_ujgj0")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 0:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ujgj0")
+0:0/0/custom_data_0 = true
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_02c43"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_peyie"]
+resource_name = "Raised floor"
 texture = ExtResource("2_02c43")
 texture_region_size = Vector2i(32, 40)
 0:0/0 = 0
 0:0/0/texture_origin = Vector2i(0, 4)
 0:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_02c43")
+0:0/0/custom_data_0 = true
 
 [resource]
 tile_size = Vector2i(32, 32)
 navigation_layer_0/layers = 1
+custom_data_layer_0/name = "Inhabitable"
+custom_data_layer_0/type = 1
+custom_data_layer_1/name = "High"
+custom_data_layer_1/type = 1
 sources/1 = SubResource("TileSetAtlasSource_02c43")
 sources/2 = SubResource("TileSetAtlasSource_peyie")
 sources/0 = SubResource("TileSetAtlasSource_x7jcc")

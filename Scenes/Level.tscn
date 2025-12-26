@@ -1,16 +1,20 @@
-[gd_scene load_steps=5 format=4 uid="uid://cxpwrhm7i5b4w"]
+[gd_scene load_steps=7 format=4 uid="uid://cxpwrhm7i5b4w"]
 
 [ext_resource type="TileSet" uid="uid://c4ai1u8yybhho" path="res://new_tile_set.tres" id="1_0ba56"]
+[ext_resource type="Script" uid="uid://b5jsttuntyyqv" path="res://Scripts/GameController.cs" id="1_fuudy"]
 [ext_resource type="Script" uid="uid://wntsa460nr0g" path="res://Scripts/Character.cs" id="2_8rbpu"]
-[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_vsvp5"]
+[ext_resource type="Texture2D" uid="uid://bvqsh8outx5t0" path="res://Assets/Sprites/city-player-character.png" id="3_8rbpu"]
+[ext_resource type="Script" uid="uid://djc7gfs0lm5cv" path="res://Scenes/ActivateAbility.cs" id="5_xylue"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0ba56"]
 
 [node name="Node2D" type="Node2D"]
+script = ExtResource("1_fuudy")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="."]
 texture_filter = 1
-tile_map_data = PackedByteArray("AAD8//z/AQAAAAAAAAD9//z/AQAAAAAAAAD+//z/AQAAAAAAAAD///z/AQAAAAAAAAAAAPz/AQAAAAAAAAABAPz/AgAAAAAAAAACAPz/AQAAAAAAAAADAPz/AQAAAAAAAAADAP3/AQAAAAAAAAADAP7/AQAAAAAAAAADAP//AQAAAAAAAAADAAAAAQAAAAAAAAADAAEAAQAAAAAAAAADAAIAAQAAAAAAAAADAAMAAQAAAAAAAAACAAMAAQAAAAAAAAABAAMAAgAAAAAAAAAAAAMAAQAAAAAAAAD//wMAAQAAAAAAAAD+/wMAAQAAAAAAAAD9/wMAAQAAAAAAAAD8/wIAAQAAAAAAAAD8/wEAAQAAAAAAAAD8/wAAAQAAAAAAAAD8////AQAAAAAAAAD8//7/AQAAAAAAAAD8//3/AQAAAAAAAAD9//3/AgAAAAAAAAD+//7/AgAAAAAAAAD///7/AgAAAAAAAAD/////AQAAAAAAAAAAAAAAAQAAAAAAAAABAAAAAAAAAAAAAAABAAEAAAAAAAAAAAACAAEAAAAAAAAAAAACAAAAAQAAAAAAAAACAP//AQAAAAAAAAABAP7/AgAAAAAAAAABAP3/AgAAAAAAAAAAAP3/AgAAAAAAAAD9//7/AgAAAAAAAAD+////AgAAAAAAAAD//wAAAQAAAAAAAAD///3/AgAAAAAAAAAAAP//AQAAAAAAAAABAP//AAAAAAAAAAAAAP7/AgAAAAAAAAD+//3/AgAAAAAAAAD+/wAAAgAAAAAAAAD9/wAAAQAAAAAAAAD9////AQAAAAAAAAD9/wEAAQAAAAAAAAD9/wIAAQAAAAAAAAD+/wIAAgAAAAAAAAD//wIAAgAAAAAAAAAAAAIAAQAAAAAAAAABAAIAAQAAAAAAAAAAAAEAAQAAAAAAAAD//wEAAQAAAAAAAAD+/wEAAgAAAAAAAAACAAIAAQAAAAAAAAACAP3/AQAAAAAAAAACAP7/AQAAAAAAAAD8/wMAAQAAAAAAAAA=")
+position = Vector2(576, 331)
+tile_map_data = PackedByteArray("AAD8//z/AQAAAAAAAAD9//z/AQAAAAAAAAD+//z/AQAAAAAAAAD///z/AQAAAAAAAAAAAPz/AQAAAAAAAAABAPz/AgAAAAAAAAACAPz/AQAAAAAAAAADAPz/AQAAAAAAAAADAP3/AQAAAAAAAAADAP7/AQAAAAAAAAADAP//AQAAAAAAAAADAAAAAQAAAAAAAAADAAEAAQAAAAAAAAADAAIAAQAAAAAAAAADAAMAAQAAAAAAAAACAAMAAQAAAAAAAAABAAMAAgAAAAAAAAAAAAMAAQAAAAAAAAD//wMAAQAAAAAAAAD+/wMAAQAAAAAAAAD9/wMAAQAAAAAAAAD8/wIAAQAAAAAAAAD8/wEAAQAAAAAAAAD8/wAAAQAAAAAAAAD8////AQAAAAAAAAD8//7/AQAAAAAAAAD8//3/AQAAAAAAAAD9//3/AgAAAAAAAAD+//7/AgAAAAAAAAD///7/AgAAAAAAAAD/////AQAAAAAAAAAAAAAAAQAAAAAAAAABAAAAAAAAAAAAAAABAAEAAAAAAAAAAAACAAEAAQAAAAAAAAACAAAAAQAAAAAAAAACAP//AQAAAAAAAAABAP7/AgAAAAAAAAABAP3/AgAAAAAAAAAAAP3/AgAAAAAAAAD9//7/AgAAAAAAAAD+////AgAAAAAAAAD//wAAAQAAAAAAAAD///3/AgAAAAAAAAAAAP//AQAAAAAAAAABAP//AAAAAAAAAAAAAP7/AgAAAAAAAAD+//3/AgAAAAAAAAD+/wAAAgAAAAAAAAD9/wAAAQAAAAAAAAD9////AQAAAAAAAAD9/wEAAQAAAAAAAAD9/wIAAQAAAAAAAAD+/wIAAgAAAAAAAAD//wIAAgAAAAAAAAAAAAIAAQAAAAAAAAABAAIAAQAAAAAAAAAAAAEAAQAAAAAAAAD//wEAAQAAAAAAAAD+/wEAAgAAAAAAAAACAAIAAQAAAAAAAAACAP3/AQAAAAAAAAACAP7/AQAAAAAAAAD8/wMAAQAAAAAAAAA=")
 tile_set = ExtResource("1_0ba56")
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="."]
@@ -21,10 +25,13 @@ script = ExtResource("2_8rbpu")
 shape = SubResource("RectangleShape2D_0ba56")
 
 [node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D"]
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("2_vsvp5")
+texture_filter = 1
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("3_8rbpu")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="CharacterBody2D"]
+path_desired_distance = 2.0
+target_desired_distance = 2.0
 path_postprocessing = 1
 avoidance_enabled = true
 debug_enabled = true
@@ -32,6 +39,28 @@ debug_use_custom = true
 debug_path_custom_color = Color(1, 0, 0, 1)
 
 [node name="Camera2D" type="Camera2D" parent="."]
-zoom = Vector2(2, 2)
+anchor_mode = 0
+
+[node name="TurnManager" type="Node2D" parent="."]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+follow_viewport_scale = 165.474
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -117.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+alignment = 1
+
+[node name="Activate Ability" type="Button" parent="CanvasLayer/HBoxContainer"]
+layout_mode = 2
+text = "Activate Ability"
+script = ExtResource("5_xylue")
 
 [connection signal="velocity_computed" from="CharacterBody2D/NavigationAgent2D" to="CharacterBody2D" method="OnNavigationAgent2DVelocityComputed"]
